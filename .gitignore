@@ -1,3 +1,22 @@
+# ESP-IDF build output
+build/
+sdkconfig.old
+managed_components/
+dependencies.lock   # optional: remove this line if you want to pin dependency versions in git
+
+# Local config with WiFi credentials (adjust the filename to yours)
+main/secrets.h
+*.local.h
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+
+# Http Node Modules
+components/http/gzip
+components/http/node_modules
+
 # Prerequisites
 *.d
 
