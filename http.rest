@@ -1,0 +1,786 @@
+### ESP32 Pixel Controller
+## example https://medium.com/lseg-developer-community/how-to-test-rest-api-with-visual-studio-code-rest-client-extensions-9f2e061d0299
+
+
+@baseUrl = http://192.168.250.50
+#@baseUrl = http://192.168.250.223
+
+### Restart ESP 32
+PUT {{baseUrl}}/api/restart
+
+### Get device info
+GET {{baseUrl}}/api/device
+
+### Get the root web page
+GET {{baseUrl}}/
+
+### Get the favicon.ico
+GET {{baseUrl}}/favicon.ico
+
+### Get the logo
+GET {{baseUrl}}/img/logo.svg
+
+### Get the bootstrap javascript
+GET {{baseUrl}}/js/bootstrap.min.js
+
+### Get the bootstrap stylesheet 
+GET {{baseUrl}}/css/bootstrap.min.css
+
+### Get the jquery javascript
+GET {{baseUrl}}/js/jquery-3.7.1.min.js
+
+### Request wifi settings
+GET {{baseUrl}}/api/setting/wifi
+
+### Request buffer settings
+GET {{baseUrl}}/api/setting/buffer
+
+### Request input settings
+GET {{baseUrl}}/api/setting/input
+
+### Upsert input settings
+PUT {{baseUrl}}/api/setting/input
+Content-Type: application/json
+
+{
+  "inputsLength": 1,
+  "listener0": 1,
+  "listenerId0": 0,
+  "length0": 6300,
+  "offset0": 0
+}
+
+### Upsert input settings
+PUT {{baseUrl}}/api/setting/input
+Content-Type: application/json
+
+{
+  "inputsLength": 1,
+  "listener0": 1,
+  "listenerId0": 0,
+  "length0": 450,
+  "offset0": 0
+}
+
+### Request output settings
+GET {{baseUrl}}/api/setting/output
+
+### Upsert output settings
+PUT {{baseUrl}}/api/setting/output
+Content-Type: application/json
+
+{
+    "name10":"TestValue10",
+    "channelCount": 4,
+    "muxCount": 2,
+    "enable10": 1,
+    "length10": 900,
+    "offset10": 0,
+    "enable11": 1,
+    "length11": 900,
+    "offset11": 900,
+    "enable12": 1,
+    "length12": 900,
+    "offset12": 1800,
+    "enable13": 1,
+    "length13": 900,
+    "offset13": 2700,
+    "enable20": 1,
+    "length20": 900,
+    "offset20": 3600,
+    "enable21": 1,
+    "length21": 900,
+    "offset21": 4500,
+    "enable22": 1,
+    "length22": 900,
+    "offset22": 5400,
+    "enable23": 1,
+    "length23": 900,
+    "offset23": 6300
+}
+
+
+@101Url = http://192.168.250.101
+#@101Url = http://192.168.250.230
+
+### Restart ESP 32
+PUT {{101Url}}/api/restart
+
+### Get device info
+GET {{101Url}}/api/device
+
+### Request input settings
+GET {{101Url}}/api/setting/input
+
+### Upsert input settings
+PUT {{101Url}}/api/setting/input
+Content-Type: application/json
+
+{
+  "inputsLength": 1,
+  "listener0": 1,
+  "listenerId0": 0,
+  "length0": 3342,
+  "offset0": 0
+}
+
+### Request output settings
+GET {{101Url}}/api/setting/output
+
+### Upsert output settings
+PUT {{101Url}}/api/setting/output
+Content-Type: application/json
+
+{
+    "channelCount": 4,
+    "muxCount": 2,
+    "enable10": 1,
+    "length10": 450,
+    "offset10": 0,
+    "enable11": 1,
+    "length11": 450,
+    "offset11": 450,
+    "enable12": 1,
+    "length12": 450,
+    "offset12": 900,
+    "enable13": 1,
+    "length13": 450,
+    "offset13": 1350,
+    "enable20": 1,
+    "length20": 300,
+    "offset20": 1800,
+    "enable21": 1,
+    "length21": 300,
+    "offset21": 2100,
+    "enable22": 1,
+    "length22": 750,
+    "offset22": 2400,
+    "enable23": 1,
+    "length23": 192,
+    "offset23": 3150
+}
+
+
+@102Url = http://192.168.250.102
+
+### Restart ESP 32
+PUT {{102Url}}/api/restart
+
+### Get device info
+GET {{102Url}}/api/device
+
+### Request input settings
+GET {{102Url}}/api/setting/input
+
+### Upsert input settings
+PUT {{102Url}}/api/setting/input
+Content-Type: application/json
+
+{
+  "inputsLength": 1,
+  "listener0": 1,
+  "listenerId0": 0,
+  "length0": 2634,
+  "offset0": 0
+}
+
+### Request output settings
+GET {{102Url}}/api/setting/output
+
+### Upsert output settings
+PUT {{102Url}}/api/setting/output
+Content-Type: application/json
+
+{
+    "channelCount": 4,
+    "muxCount": 2,
+    "enable10": 1,
+    "length10": 183,
+    "offset10": 0,
+    "enable11": 0,
+    "length11": 0,
+    "offset11": 0,
+    "enable12": 1,
+    "length12": 351,
+    "offset12": 183,
+    "enable13": 1,
+    "length13": 450,
+    "offset13": 534,
+    "enable20": 1,
+    "length20": 450,
+    "offset20": 984,
+    "enable21": 1,
+    "length21": 450,
+    "offset21": 1434,
+    "enable22": 1,
+    "length22": 750,
+    "offset22": 1884,
+    "enable23": 0
+}
+
+
+@103Url = http://192.168.250.103
+#@103Url = http://192.168.250.214
+
+### Restart ESP 32
+PUT {{103Url}}/api/restart
+
+### Get device info
+GET {{103Url}}/api/device
+
+### Request input settings
+GET {{103Url}}/api/setting/input
+
+### Upsert input settings
+PUT {{103Url}}/api/setting/input
+Content-Type: application/json
+
+{
+  "inputsLength": 1,
+  "listener0": 1,
+  "listenerId0": 0,
+  "length0": 2832,
+  "offset0": 0
+}
+
+### Request output settings
+GET {{103Url}}/api/setting/output
+
+### Upsert output settings
+PUT {{103Url}}/api/setting/output
+Content-Type: application/json
+
+{
+    "channelCount": 4,
+    "muxCount": 2,
+    "enable10": 1,
+    "length10": 450,
+    "offset10": 0,
+    "enable11": 1,
+    "length11": 450,
+    "offset11": 450,
+    "enable12": 1,
+    "length12": 450,
+    "offset12": 900,
+    "enable13": 1,
+    "length13": 450,
+    "offset13": 1350,
+    "enable20": 1,
+    "length20": 450,
+    "offset20": 1800,
+    "enable21": 1,
+    "length21": 183,
+    "offset21": 2250,
+    "enable22": 0,
+    "length22": 0,
+    "offset22": 0,
+    "enable23": 1,
+    "length23": 399,
+    "offset23": 2433
+}
+
+
+@104Url = http://192.168.250.104
+#@104Url = http://192.168.250.218
+
+### Restart ESP 32
+PUT {{104Url}}/api/restart
+
+### Get device info
+GET {{104Url}}/api/device
+
+### Request input settings
+GET {{104Url}}/api/setting/input
+
+### Upsert input settings
+PUT {{104Url}}/api/setting/input
+Content-Type: application/json
+
+{
+  "inputsLength": 1,
+  "listener0": 1,
+  "listenerId0": 0,
+  "length0": 2484
+}
+
+### Request output settings
+GET {{104Url}}/api/setting/output
+
+### Upsert output settings
+PUT {{104Url}}/api/setting/output
+Content-Type: application/json
+
+{
+    "channelCount": 4,
+    "muxCount": 2,
+    "enable10": 1,
+    "length10": 267,
+    "offset10": 0,
+    "enable11": 1,
+    "length11": 267,
+    "offset11": 267,
+    "enable12": 1,
+    "length12": 300,
+    "offset12": 534,
+    "enable13": 1,
+    "length13": 147,
+    "offset13": 834,
+    "enable20": 1,
+    "length20": 171,
+    "offset20": 981,
+    "enable21": 1,
+    "length21": 450,
+    "offset21": 1152,
+    "enable22": 1,
+    "length22": 450,
+    "offset22": 1602,
+    "enable23": 1,
+    "length23": 432,
+    "offset23": 2052
+}
+
+
+@105Url = http://192.168.250.105
+
+### Restart ESP 32
+PUT {{105Url}}/api/restart
+
+### Get device info
+GET {{105Url}}/api/device
+
+### Request input settings
+GET {{105Url}}/api/setting/input
+
+### Upsert input settings
+PUT {{105Url}}/api/setting/input
+Content-Type: application/json
+
+{
+  "inputsLength": 1,
+  "listener0": 1,
+  "listenerId0": 0,
+  "length0": 1731,
+  "offset0": 0
+}
+
+### Request output settings
+GET {{105Url}}/api/setting/output
+
+### Upsert output settings
+PUT {{105Url}}/api/setting/output
+Content-Type: application/json
+
+{
+    "channelCount": 4,
+    "muxCount": 2,
+    "enable10": 1,
+    "length10": 420,
+    "offset10": 0,
+    "enable11": 1,
+    "length11": 258,
+    "offset11": 420,
+    "enable12": 1,
+    "length12": 171,
+    "offset12": 678,
+    "enable13": 1,
+    "length13": 450,
+    "offset13": 849,
+    "enable20": 1,
+    "length20": 432,
+    "offset20": 1299,
+    "enable21": 0,
+    "length21": 0,
+    "offset21": 0,
+    "enable22": 0,
+    "length22": 0,
+    "offset22": 0,
+    "enable23": 0,
+    "length23": 0,
+    "offset23": 0
+}
+
+
+@106Url = http://192.168.250.106
+
+### Restart ESP 32
+PUT {{106Url}}/api/restart
+
+### Get device info
+GET {{106Url}}/api/device
+
+### Request input settings
+GET {{106Url}}/api/setting/input
+
+### Upsert input settings
+PUT {{106Url}}/api/setting/input
+Content-Type: application/json
+
+{
+  "inputsLength": 1,
+  "listener0": 1,
+  "listenerId0": 0,
+  "length0": 1452,
+  "offset0": 0
+}
+
+### Request output settings
+GET {{106Url}}/api/setting/output
+
+### Upsert output settings
+PUT {{106Url}}/api/setting/output
+Content-Type: application/json
+
+{
+    "channelCount": 4,
+    "muxCount": 2,
+    "enable10": 1,
+    "length10": 255,
+    "offset10": 0,
+    "enable11": 1,
+    "length11": 228,
+    "offset11": 255,
+    "enable12": 1,
+    "length12": 171,
+    "offset12": 483,
+    "enable13": 1,
+    "length13": 300,
+    "offset13": 654,
+    "enable20": 1,
+    "length20": 273,
+    "offset20": 954,
+    "enable21": 1,
+    "length21": 225,
+    "offset21": 1227,
+    "enable22": 0,
+    "length22": 0,
+    "offset22": 0,
+    "enable23": 0,
+    "length23": 0,
+    "offset23": 0
+}
+
+
+@107Url = http://192.168.250.107
+
+### Restart ESP 32
+PUT {{107Url}}/api/restart
+
+### Get device info
+GET {{107Url}}/api/device
+
+### Request input settings
+GET {{107Url}}/api/setting/input
+
+### Upsert input settings
+PUT {{107Url}}/api/setting/input
+Content-Type: application/json
+
+{
+  "inputsLength": 1,
+  "listener0": 1,
+  "listenerId0": 0,
+  "length0": 7200,
+  "offset0": 0
+}
+
+### Request output settings
+GET {{107Url}}/api/setting/output
+
+### Upsert output settings
+PUT {{107Url}}/api/setting/output
+Content-Type: application/json
+
+{
+    "channelCount": 4,
+    "muxCount": 2,
+    "enable10": 1,
+    "length10": 900,
+    "offset10": 0,
+    "enable11": 1,
+    "length11": 900,
+    "offset11": 900,
+    "enable12": 1,
+    "length12": 900,
+    "offset12": 1800,
+    "enable13": 1,
+    "length13": 900,
+    "offset13": 2700,
+    "enable20": 1,
+    "length20": 900,
+    "offset20": 3600,
+    "enable21": 1,
+    "length21": 900,
+    "offset21": 4500,
+    "enable22": 1,
+    "length22": 900,
+    "offset22": 5400,
+    "enable23": 1,
+    "length23": 900,
+    "offset23": 6300
+}
+
+
+@TestUrl = http://192.168.250.218
+
+### Restart ESP 32
+PUT {{TestUrl}}/api/restart
+
+### Get device info
+GET {{TestUrl}}/api/device
+
+### Request wifi settings
+GET {{TestUrl}}/api/setting/wifi
+
+### Upsert wifi settings
+PUT {{TestUrl}}/api/setting/wifi
+Content-Type: application/json
+
+{
+  "ssid": "",
+  "password": ""
+}
+
+### Request ethernet settings
+GET {{TestUrl}}/api/setting/ethernet
+
+### Request buffer settings
+GET {{TestUrl}}/api/setting/buffer
+
+### Upsert buffer settings
+PUT {{TestUrl}}/api/setting/buffer
+Content-Type: application/json
+
+{
+  "bufferLength": 15000
+}
+
+### Request input settings
+GET {{TestUrl}}/api/setting/input
+
+### Upsert input settings
+PUT {{TestUrl}}/api/setting/input
+Content-Type: application/json
+
+{
+  "inputsLength": 1,
+  "listener0": 1,
+  "listenerId0": 0,
+  "length0": 7200,
+  "offset0": 0
+}
+
+### Request output settings
+GET {{TestUrl}}/api/setting/output
+
+### Upsert output settings
+PUT {{TestUrl}}/api/setting/output
+Content-Type: application/json
+
+{
+    "channelCount": 4,
+    "muxCount": 2,
+    "enable10": 1,
+    "length10": 900,
+    "offset10": 0,
+    "enable11": 1,
+    "length11": 900,
+    "offset11": 900,
+    "enable12": 1,
+    "length12": 900,
+    "offset12": 1800,
+    "enable13": 1,
+    "length13": 900,
+    "offset13": 2700,
+    "enable20": 1,
+    "length20": 900,
+    "offset20": 3600,
+    "enable21": 1,
+    "length21": 900,
+    "offset21": 4500,
+    "enable22": 1,
+    "length22": 900,
+    "offset22": 5400,
+    "enable23": 1,
+    "length23": 900,
+    "offset23": 6300
+}
+
+@ClearUrl = @107Url
+
+### Request input settings
+GET {{ClearUrl}}/api/setting/input
+
+### Clear input settings pt1
+PUT {{ClearUrl}}/api/setting/input
+Content-Type: application/json
+
+{
+  "listener1": 0,
+  "length1": 0,
+  "offset1": 0,
+  "listener2": 0,
+  "length2": 0,
+  "offset2": 0,
+  "listener3": 0,
+  "length3": 0,
+  "offset3": 0,
+  "listener4": 0,
+  "length4": 0,
+  "offset4": 0,
+  "listener5": 0,
+  "length5": 0,
+  "offset5": 0,
+  "listener6": 0,
+  "length6": 0,
+  "offset6": 0,
+  "listener7": 0,
+  "length7": 0,
+  "offset7": 0,
+  "listener8": 0,
+  "length8": 0,
+  "offset8": 0,
+  "listener9": 0,
+  "length9": 0,
+  "offset9": 0,
+  "listener10": 0,
+  "length10": 0,
+  "offset10": 0
+}
+
+### Clear input settings pt2
+PUT {{ClearUrl}}/api/setting/input
+Content-Type: application/json
+
+{
+  "listener11": 0,
+  "length11": 0,
+  "offset11": 0,
+  "listener12": 0,
+  "length12": 0,
+  "offset12": 0,
+  "listener13": 0,
+  "length13": 0,
+  "offset13": 0,
+  "listener14": 0,
+  "length14": 0,
+  "offset14": 0,
+  "listener15": 0,
+  "length15": 0,
+  "offset15": 0,
+  "listener16": 0,
+  "length16": 0,
+  "offset16": 0,
+  "listener17": 0,
+  "length17": 0,
+  "offset17": 0,
+  "listener18": 0,
+  "length18": 0,
+  "offset18": 0,
+  "listener19": 0,
+  "length19": 0,
+  "offset19": 0
+}
+
+### Clear input settings pt3
+PUT {{ClearUrl}}/api/setting/input
+Content-Type: application/json
+
+{
+  "listener20": 0,
+  "length20": 0,
+  "offset20": 0,
+  "listener21": 0,
+  "length21": 0,
+  "offset21": 0,
+  "listener22": 0,
+  "length22": 0,
+  "offset22": 0,
+  "listener23": 0,
+  "length23": 0,
+  "offset23": 0,
+  "listener24": 0,
+  "length24": 0,
+  "offset24": 0,
+  "listener25": 0,
+  "length25": 0,
+  "offset25": 0,
+  "listener26": 0,
+  "length26": 0,
+  "offset26": 0,
+  "listener27": 0,
+  "length27": 0,
+  "offset27": 0,
+  "listener28": 0,
+  "length28": 0,
+  "offset28": 0,
+  "listener29": 0,
+  "length29": 0,
+  "offset29": 0,
+  "listener30": 0,
+  "length30": 0,
+  "offset30": 0,
+  "listener31": 0,
+  "length31": 0,
+  "offset31": 0,
+  "listener32": 0,
+  "length32": 0,
+  "offset32": 0
+}
+
+### Request output settings
+GET {{ClearUrl}}/api/setting/output
+
+### Clear output settings
+PUT {{ClearUrl}}/api/setting/output
+Content-Type: application/json
+
+{
+  "offset30": 0,
+  "length30": 0,
+  "enable30": 0,
+  "offset31": 0,
+  "length31": 0,
+  "enable31": 0,
+  "offset32": 0,
+  "length32": 0,
+  "enable32": 0,
+  "offset33": 0,
+  "length33": 0,
+  "enable33": 0,
+  "offset40": 0,
+  "length40": 0,
+  "enable40": 0,
+  "offset41": 0,
+  "length41": 0,
+  "enable41": 0,
+  "offset42": 0,
+  "length42": 0,
+  "enable42": 0,
+  "offset43": 0,
+  "length43": 0,
+  "enable43": 0,
+  "offset50": 0,
+  "length50": 0,
+  "enable50": 0,
+  "offset51": 0,
+  "length51": 0,
+  "enable51": 0,
+  "offset52": 0,
+  "length52": 0,
+  "enable52": 0,
+  "offset53": 0,
+  "length53": 0,
+  "enable53": 0,
+  "offset60": 0,
+  "length60": 0,
+  "enable60": 0,
+  "offset61": 0,
+  "length61": 0,
+  "enable61": 0,
+  "offset62": 0,
+  "length62": 0,
+  "enable62": 0,
+  "offset63": 0,
+  "length63": 0,
+  "enable63": 0
+}

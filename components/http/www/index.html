@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Pixel Controller 32</title>
+    <link rel="icon" href="favicon.ico">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <script src="js/jquery-3.7.1.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/pixelcontroller.min.js"></script>
+    <style>
+      #logo .bulb, .glow {stroke: rgb(var(--bs-primary-rgb));}
+      #logo .bulb.outer {fill: rgb(var(--bs-primarylight-rgb)); stroke: none}
+      #logo .bulb.inner {fill: rgb(var(--bs-primarylighter-rgb)); stroke: none}
+      #logo .bulb.core {fill: rgb(var(--bs-primarylightest-rgb)); stroke: none}
+      .navbar{z-index: 9999;}
+      #pc-toast {z-index: 10000;}
+      .nav-item:hover {font-weight: bold;}
+      .overlay{position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); z-index: 9998; display: flex; justify-content: center; align-items: center; }
+      .toast.success {color:var(--bs-success); border-color:var(--bs-success); background-color:var(--bs-success-bg-subtle)}
+      .toast.warning {color:var(--bs-warning-text-emphasis); border-color:var(--bs-warning); background-color:var(--bs-warning-bg-subtle)}
+      .toast.error {color:var(--bs-danger); border-color:var(--bs-danger); background-color:var(--bs-danger-bg-subtle)}
+     </style>
+  </head>
+  <body>
+    <header>
+        <div class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm" id="navbar">
+          <div class="container">
+            <a href="#" class="navbar-brand d-flex align-items-center">
+              <svg id="logo" class="mr-2" width="48" height="32" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 10 70.866144 70.866144">
+                <g transform="translate(0,-981.49605)">
+                  <g transform="translate(-400.27817,562.99338)">
+                    <g>
+                      <g>
+                        <path id="bulbOuter" class="bulb outer" d="m 452,456.7 c 0,4.4 -1.8,11.4 -4.7,17.3 -2.9,5.9 -6.9,10.7 -11.3,10.7 -4.4,0 -8.4,-4.8 -11.3,-10.7 -2.9,-5.9 -4.7,-12.9 -4.7,-17.3 0,-4.4 1.8,-8.4 4.7,-11.3 2.9,-2.9 6.9,-4.7 11.3,-4.7 4.4,0 8.4,1.8 11.3,4.7 2.9,2.9 4.7,6.9 4.7,11.3 z" />
+                        <path id="bulbInner" class="bulb inner" d="m 436,476.7 c -2.5,0 -5.5,-3.8 -7.9,-8.7 -2.4,-4.9 -4.1,-11 -4.1,-15.3 0,-3.3 1.3,-6.3 3.5,-8.5 2.2,-2.2 5.2,-3.5 8.5,-3.5 3.3,0 6.3,1.3 8.5,3.5 2.2,2.2 3.5,5.2 3.5,8.5 0,4.3 -1.7,10.3 -4.1,15.3 -2.4,5 -5.4,8.7 -7.9,8.7 z" />
+                        <path id="bulbCore" class="bulb core" d="m 436,452.7 c -1.1,0 -2.1,-0.4 -2.8,-1.2 -0.7,-0.8 -1.2,-1.7 -1.2,-2.8 0,-1.1 0.4,-2.1 1.2,-2.8 0.8,-0.7 1.7,-1.2 2.8,-1.2 1.1,0 2.1,0.4 2.8,1.2 0.7,0.8 1.2,1.7 1.2,2.8 0,1.1 -0.4,2.1 -1.2,2.8 -0.8,0.7 -1.7,1.2 -2.8,1.2 z" />
+                        <path id="path143" d="m 436,440.7 c 0.7,0 1.4,0.1 2,0.2 0.6,0.1 1.3,0.2 2,0.4 l 0,-2.3 0,-3.3 c 0,-0.6 -0.2,-1.1 -0.6,-1.4 -0.4,-0.3 -0.9,-0.6 -1.4,-0.6 l -2,0 -2,0 c -0.6,0 -1.1,0.2 -1.4,0.6 -0.3,0.4 -0.6,0.9 -0.6,1.4 l 0,3.3 0,2.3 c 0.6,-0.2 1.3,-0.3 2,-0.4 0.7,-0.1 1.3,-0.2 2,-0.2 z" style="fill:#f2eadb" />
+                        <path id="path145" d="m 438,433.7 -2,0 -2,0 c -0.6,0 -1.1,0.2 -1.4,0.6 -0.3,0.4 -0.6,0.9 -0.6,1.4 l 0,2 0,1 c 0,-0.6 0.2,-0.1 0.6,-0.4 0.4,-0.3 0.9,-0.6 1.4,-0.6 l 2,0 2,0 c 0.6,0 1.1,0.2 1.4,0.6 0.3,0.4 0.6,-0.1 0.6,0.4 l 0,-1 0,-2 c 0,-0.6 -0.2,-1.1 -0.6,-1.4 -0.4,-0.3 -0.8,-0.6 -1.4,-0.6 z" style="fill:#ffffff" />
+                      </g>
+                    </g>
+                    <path style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10" id="bulbOutline" class="bulb" d="m 452,456.7 c 0,4.4 -1.8,11.4 -4.7,17.3 -2.9,5.9 -6.9,10.7 -11.3,10.7 -4.4,0 -8.4,-4.8 -11.3,-10.7 -2.9,-5.9 -4.7,-12.9 -4.7,-17.3 0,-4.4 1.8,-8.4 4.7,-11.3 2.9,-2.9 6.9,-4.7 11.3,-4.7 4.4,0 8.4,1.8 11.3,4.7 2.9,2.9 4.7,6.9 4.7,11.3 z" stroke-miterlimit="10" />
+                    <path style="fill:none;stroke:#000000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10" id="path755" d="m 436,440.7 c 0.7,0 1.4,0.1 2,0.2 0.6,0.1 1.3,0.2 2,0.4 l 0,-2.3 0,-3.3 c 0,-0.6 -0.2,-1.1 -0.6,-1.4 -0.4,-0.3 -0.9,-0.6 -1.4,-0.6 l -2,0 -2,0 c -0.6,0 -1.1,0.2 -1.4,0.6 -0.3,0.4 -0.6,0.9 -0.6,1.4 l 0,3.3 0,2.3 c 0.6,-0.2 1.3,-0.3 2,-0.4 0.7,-0.1 1.3,-0.2 2,-0.2 z" stroke-miterlimit="10" />
+                    <polyline style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10" id="glowEast" class="glow" points="   459,461.7 463,461.7 467,461.7  " stroke-miterlimit="10" />
+                    <polyline style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10" id="glowWest" class="glow" points="   413,461.7 409,461.7 405,461.7  " stroke-miterlimit="10" />
+                    <polyline style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10" id="glowNorthEast" class="glow" points="   452.3,445.4 455.1,442.6 457.9,439.8  " stroke-miterlimit="10" />
+                    <polyline style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10" id="glowSouthWest" class="glow" points="   419.7,477.9 416.9,480.8 414.1,483.6  " stroke-miterlimit="10" />
+                    <polyline style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10" id="glowNorthWest" class="glow" points="   419.7,445.4 416.9,442.6 414.1,439.8  " stroke-miterlimit="10" />
+                    <polyline style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10" id="glowSouthEast" class="glow" points="   452.3,477.9 455.1,480.8 457.9,483.6  " stroke-miterlimit="10" />
+                  </g>
+                </g>
+              </svg>
+            <strong>Pixel Controller 32</strong>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#pc-navbar" aria-controls="pc-navbar" aria-expanded="false" aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="pc-navbar">
+              <ul class="navbar-nav">
+                <li class="nav-item">
+                  <button class="nav-link collapsed" id="pc-navbar-item-status" type="button" data-bs-toggle="collapse" data-bs-target="#pc-panel-status" aria-expanded="false" aria-controls="pc-panel-status">Status</button>
+                </li>
+                <li class="nav-item">
+                  <button class="nav-link collapsed" id="pc-navbar-item-setup" type="button" data-bs-toggle="collapse" data-bs-target="#pc-panel-setup" aria-expanded="false" aria-controls="pc-panel-setup">Setup</button>
+                </li>
+                <li class="nav-item">
+                  <button class="nav-link collapsed" id="pc-navbar-item-input" type="button" data-bs-toggle="collapse" data-bs-target="#pc-panel-input" aria-expanded="false" aria-controls="pc-panel-input">Inputs</button>
+                </li>
+                <li class="nav-item">
+                  <button class="nav-link collapsed" id="pc-navbar-item-output" type="button" data-bs-toggle="collapse" data-bs-target="#pc-panel-output" aria-expanded="false" aria-controls="pc-panel-output">Outputs</button>
+                </li>
+                <li class="nav-item">
+                  <button class="nav-link collapsed" id="pc-navbar-item-test" type="button" data-bs-toggle="collapse" data-bs-target="#pc-panel-test" aria-expanded="false" aria-controls="pc-panel-test">Test</button>
+                </li>
+              </ul>
+              <ul class="navbar-nav ms-lg-auto">
+                <li class="nav-item">
+                  <button class="nav-link" id="pc-navbar-item-restart" type="button">Restart</button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="main-content">
+        <div class="container-fluid mt-3">
+          <div class="toast-container position-fixed end-0 p-3" id="pc-toast" aria-live="polite" aria-atomic="true">
+          </div>
+          <div class="accordian" id="pc-panels">
+            <div class="accordion-collapse collapse show" data-bs-parent="#pc-panels" id="pc-panel-start">
+              <div class="overlay" id="pc-panel-start-spinner">
+                <div class="spinner-border text-primary" role="status">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-collapse collapse" data-bs-parent="#pc-panels" id="pc-panel-status">
+              <div class="overlay" id="pc-panel-status-spinner">
+                <div class="spinner-border text-primary" role="status">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-xxl-3 mb-3 pl-md-2 pr-xxl-2 col-md-6">
+                  <div class="card">
+                    <div class="card-body">
+                      <div class="align-items-center row">
+                        <div class="col">
+                          <h6 class="text-uppercase text-muted mb-2">Free Heap</h6>
+                          <span id="pc-panel-status-freeHeap" class="h2 placeholder mb-0">xxx</span>
+                          <span id="FreeHeapUnits" class="h2 mb-0">B</span>
+                        </div>
+                        <div class="col-auto">
+                          <svg width="24" height="24" fill="currentColor" class="bi bi-cpu text-muted" viewBox="0 0 16 16">
+                            <path d="M5 0a.5.5 0 0 1 .5.5V2h1V.5a.5.5 0 0 1 1 0V2h1V.5a.5.5 0 0 1 1 0V2h1V.5a.5.5 0 0 1 1 0V2A2.5 2.5 0 0 1 14 4.5h1.5a.5.5 0 0 1 0 1H14v1h1.5a.5.5 0 0 1 0 1H14v1h1.5a.5.5 0 0 1 0 1H14v1h1.5a.5.5 0 0 1 0 1H14a2.5 2.5 0 0 1-2.5 2.5v1.5a.5.5 0 0 1-1 0V14h-1v1.5a.5.5 0 0 1-1 0V14h-1v1.5a.5.5 0 0 1-1 0V14h-1v1.5a.5.5 0 0 1-1 0V14A2.5 2.5 0 0 1 2 11.5H.5a.5.5 0 0 1 0-1H2v-1H.5a.5.5 0 0 1 0-1H2v-1H.5a.5.5 0 0 1 0-1H2v-1H.5a.5.5 0 0 1 0-1H2A2.5 2.5 0 0 1 4.5 2V.5A.5.5 0 0 1 5 0zm-.5 3A1.5 1.5 0 0 0 3 4.5v7A1.5 1.5 0 0 0 4.5 13h7a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 11.5 3h-7zM5 6.5A1.5 1.5 0 0 1 6.5 5h3A1.5 1.5 0 0 1 11 6.5v3A1.5 1.5 0 0 1 9.5 11h-3A1.5 1.5 0 0 1 5 9.5v-3zM6.5 6a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3z"/>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="mb-3 pl-lg-2 col-lg-6">
+                  <div class="card">
+                    <div class="card-header text-bg-primary">
+                      <div class="align-items-center row">
+                        <div class="col">
+                          <h6 class="text-uppercase mb-2">Status</h6>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="py-0 card-body">
+                      <div class="row">
+                        <div class="col"><div class="align-items-center">Chip Version:  <span id="pc-panel-status-chipVersion" class="placeholder mb-0">xxx</span></div></div>
+                        <div class="col"></div>
+                      </div>
+                      <div class="row">
+                        <div class="col"><div class="align-items-center">SDK Version:  <span id="pc-panel-status-sdkVersion" class="placeholder mb-0">xxx</span></div></div>
+                        <div class="col"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="mb-3 pl-lg-2 col-lg-6">
+                  <div class="card">
+                    <div class="card-header text-bg-primary">
+                      <div class="align-items-center row">
+                        <div class="col">
+                          <h6 class="text-uppercase mb-2">Network</h6>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="py-0 card-body">
+                      <div class="row">
+                        <div class="col">
+                          <div class="align-items-center">
+                            <h3><span class="badge bg-secondary"><svg width="16" height="16" fill="currentColor" class="bi bi-wifi"
+                                  viewBox="0 0 16 16">
+                                  <path
+                                    d="M15.384 6.115a.485.485 0 0 0-.047-.736A12.444 12.444 0 0 0 8 3C5.259 3 2.723 3.882.663 5.379a.485.485 0 0 0-.048.736.518.518 0 0 0 .668.05A11.448 11.448 0 0 1 8 4c2.507 0 4.827.802 6.716 2.164.205.148.49.13.668-.049z">
+                                  </path>
+                                  <path
+                                    d="M13.229 8.271a.482.482 0 0 0-.063-.745A9.455 9.455 0 0 0 8 6c-1.905 0-3.68.56-5.166 1.526a.48.48 0 0 0-.063.745.525.525 0 0 0 .652.065A8.46 8.46 0 0 1 8 7a8.46 8.46 0 0 1 4.576 1.336c.206.132.48.108.653-.065zm-2.183 2.183c.226-.226.185-.605-.1-.75A6.473 6.473 0 0 0 8 9c-1.06 0-2.062.254-2.946.704-.285.145-.326.524-.1.75l.015.015c.16.16.407.19.611.09A5.478 5.478 0 0 1 8 10c.868 0 1.69.201 2.42.56.203.1.45.07.61-.091l.016-.015zM9.06 12.44c.196-.196.198-.52-.04-.66A1.99 1.99 0 0 0 8 11.5a1.99 1.99 0 0 0-1.02.28c-.238.14-.236.464-.04.66l.706.706a.5.5 0 0 0 .707 0l.707-.707z">
+                                  </path>
+                                </svg></span>WiFi</h3>
+                          </div>
+                        </div>
+                        <div class="col"></div>
+                      </div>
+                      <div class="row">
+                        <div class="col">
+                          <div class="align-items-center">
+                            <h3><span class="badge bg-secondary"><svg width="16" height="16" fill="currentColor" class="bi bi-ethernet" viewBox="0 0 16 16">
+                              <path d="M14 13.5v-7a.5.5 0 0 0-.5-.5H12V4.5a.5.5 0 0 0-.5-.5h-1v-.5A.5.5 0 0 0 10 3H6a.5.5 0 0 0-.5.5V4h-1a.5.5 0 0 0-.5.5V6H2.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5ZM3.75 11h.5a.25.25 0 0 1 .25.25v1.5a.25.25 0 0 1-.25.25h-.5a.25.25 0 0 1-.25-.25v-1.5a.25.25 0 0 1 .25-.25Zm2 0h.5a.25.25 0 0 1 .25.25v1.5a.25.25 0 0 1-.25.25h-.5a.25.25 0 0 1-.25-.25v-1.5a.25.25 0 0 1 .25-.25Zm1.75.25a.25.25 0 0 1 .25-.25h.5a.25.25 0 0 1 .25.25v1.5a.25.25 0 0 1-.25.25h-.5a.25.25 0 0 1-.25-.25v-1.5ZM9.75 11h.5a.25.25 0 0 1 .25.25v1.5a.25.25 0 0 1-.25.25h-.5a.25.25 0 0 1-.25-.25v-1.5a.25.25 0 0 1 .25-.25Zm1.75.25a.25.25 0 0 1 .25-.25h.5a.25.25 0 0 1 .25.25v1.5a.25.25 0 0 1-.25.25h-.5a.25.25 0 0 1-.25-.25v-1.5Z"/>
+                              <path d="M2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2ZM1 2a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2Z"/>
+                            </svg></span>Ethernet</h3>
+                          </div>
+                        </div>
+                        <div class="col"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-collapse collapse" data-bs-parent="#pc-panels" id="pc-panel-setup">
+              <div class="overlay" id="pc-panel-setup-spinner">
+                <div class="spinner-border text-primary" role="status">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <div class="card">
+                    <div class="card-header text-bg-primary">
+                      <div class="row align-items-center">
+                        <div class="col">
+                          <h6 class="text-uppercase mb-2">WiFi</h6>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="card-body">
+                      <div class="mb-3">
+                        <label for="pc-panel-setup-wifi-ssid" class="form-label">SSID</label>
+                        <input type="text" class="form-control" id="pc-panel-setup-wifi-ssid" autocomplete="off">
+                      </div>
+                      <div class="mb-3">
+                        <label for="pc-panel-setup-wifi-password" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="pc-panel-setup-wifi-password" autocomplete="new-password" placeholder="•••••••••">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <div class="card">
+                    <div class="card-header text-bg-primary">
+                      <div class="row align-items-center">
+                        <div class="col">
+                          <h6 class="text-uppercase mb-2">Wired Ethernet</h6>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="card-body">
+                      <div class="form-check form-switch mb-3">
+                        <input class="form-check-input" type="checkbox" id="pc-panel-setup-ethernet-dhcp">
+                        <label class="form-check-label" for="pc-panel-setup-ethernet-dhcp">Use DHCP</label>
+                      </div>
+                      <div class="mb-3">
+                        <label for="pc-panel-setup-ethernet-ip" class="form-label">IP Address</label>
+                        <input type="text" class="form-control" id="pc-panel-setup-ethernet-ip" autocomplete="off" placeholder="192.168.1.50">
+                      </div>
+                      <div class="mb-3">
+                        <label for="pc-panel-setup-ethernet-gateway" class="form-label">Gateway</label>
+                        <input type="text" class="form-control" id="pc-panel-setup-ethernet-gateway" autocomplete="off" placeholder="192.168.1.1">
+                      </div>
+                      <div class="mb-3">
+                        <label for="pc-panel-setup-ethernet-subnet" class="form-label">Subnet Mask</label>
+                        <input type="text" class="form-control" id="pc-panel-setup-ethernet-subnet" autocomplete="off" placeholder="255.255.255.0">
+                      </div>
+                      <div class="mb-3">
+                        <label for="pc-panel-setup-ethernet-dns" class="form-label">DNS</label>
+                        <input type="text" class="form-control" id="pc-panel-setup-ethernet-dns" autocomplete="off" placeholder="192.168.1.1">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col d-flex justify-content-end">
+                  <button type="button" class="btn btn-primary" id="pc-panel-setup-save">Save Network Settings</button>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-collapse collapse" data-bs-parent="#pc-panels" id="pc-panel-input">
+              <div class="overlay" id="pc-panel-input-spinner">
+                <div class="spinner-border text-primary" role="status">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col col-12 col-md-6 mb-3"></div>
+                <div class="col col-12 col-md-6 mb-3">
+                  <div class="card">
+                    <div class="card-header text-bg-primary">
+                      <div class="row align-items-center">
+                        <div class="col">
+                          <h6 class="text-uppercase mb-2">Options</h6>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="card-body">
+                      <form>
+                        <div class="row mb-3">
+                          <label class="col-sm-8 col-form-label" for="pc-panel-input-length">Inputs Length <span class="badge text-bg-primary rounded-circle" id="pc-panel-input-length-help" data-bs-toggle="tooltip" data-bs-title="The number of configured inputs." data-bs-placement="left">i</span></label>
+                          <div class="col-sm-3">
+                            <input type="number" class="form-control" id="pc-panel-input-length" aria-describedby="pc-panel-input-length-help" min="1" max="33">
+                          </div>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col mb-3">
+                  <div class="card">
+                    <div class="card-header text-bg-primary">
+                      <div class="row align-items-center">
+                        <div class="col">
+                          <h6 class="text-uppercase mb-2">Inputs</h6>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="card-body">
+                      <table class="table table-secondary table-striped" id="pc-panel-input-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Type</th>
+                            <th scope="col">Universe (E1.31 only)</th>
+                            <th scope="col">Length</th>
+                            <th scope="col">Offset</th>
+                          </tr>
+                        </thead>
+                        <tbody>        
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-collapse collapse" data-bs-parent="#pc-panels" id="pc-panel-output">
+              <div class="overlay" id="pc-panel-output-spinner">
+                <div class="spinner-border text-primary" role="status">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col col-12 col-md-6 mb-3"></div>
+                <div class="col col-12 col-md-6 mb-3">
+                  <div class="card">
+                    <div class="card-header text-bg-primary">
+                      <div class="row align-items-center">
+                        <div class="col">
+                          <h6 class="text-uppercase mb-2">Options</h6>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="card-body">
+                      <form>
+                        <div class="row mb-3">
+                          <label class="col-sm-8 col-form-label" for="pc-panel-output-muxcount">Multiplexor Count <span class="badge text-bg-primary rounded-circle" id="pc-panel-output-muxcount-help" data-bs-toggle="tooltip" data-bs-title="The number of universes in use(1-8)." data-bs-placement="left">i</span></label>
+                          <div class="col-sm-3">
+                            <input type="number" class="form-control" id="pc-panel-output-muxcount" aria-describedby="pc-panel-output-muxcount-help" min="1" max="8">
+                          </div>
+                        </div>
+                        <div class="row mb-3">
+                          <label class="col-sm-8 col-form-label" for="pc-panel-output-channelcount">Channel Count <span class="badge text-bg-primary rounded-circle" id="pc-panel-output-channelcount-help" data-bs-toggle="tooltip" data-bs-title="The number of channels in use(1-4)." data-bs-placement="left">i</span></label>
+                          <div class="col-sm-3">
+                            <input type="number" class="form-control" id="pc-panel-output-channelcount" aria-describedby="pc-panel-output-channelcount-help" min="1" max="4">
+                          </div>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col mb-3">
+                  <div class="card">
+                    <div class="card-header text-bg-primary">
+                      <div class="row align-items-center">
+                        <div class="col">
+                          <h6 class="text-uppercase mb-2">Outputs</h6>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="card-body">
+                      <table class="table table-striped table-bordered table-hover" id="pc-panel-output-table">
+                        <thead class="thead-dark">
+                          <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Enable</th>
+                            <th scope="col">Length</th>
+                            <th scope="col">Offset</th>
+                          </tr>
+                        </thead>
+                        <tbody>        
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-collapse collapse" data-bs-parent="#pc-panels" id="pc-panel-test">
+              <div class="overlay" id="pc-panel-test-spinner">
+                <div class="spinner-border text-primary" role="status">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+              </div>
+                Test
+            </div>
+          </div>
+          <script>
+            $(document).ready(function () {
+              
+              // Start the pixel controller
+              pc.init();
+
+            })
+          </script>
+        </div>
+      </div>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+menu "Pixel Controller 32 Configuration"
+
+    config WIFI_SSID
+        string
+		prompt "WiFi SSID"
+        default "myssid"
+        help
+            SSID (network name) for the example to connect to.
+
+    config WIFI_PASSWORD
+        string 
+        prompt "WiFi Password"
+        default "mypassword"
+        help
+            WiFi password (WPA or WPA2) for the example to use.
+
+    config HTTP_MOUNT_POINT
+        string
+        prompt "Https Mount Point"
+        default "/www"
+        help
+            The http web mount point.
+            
+endmenu

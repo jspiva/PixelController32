@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"files.associations": {
+			"nvs.h": "c",
+			"gpio.h": "c",
+			"err.h": "c"
+		}
+	}
+}

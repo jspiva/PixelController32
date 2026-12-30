@@ -1,0 +1,16 @@
+Plotted to 'C:\Users\jason\OneDrive\Development\PixelController32\kicad\pixelcontroller32_distribution3.5\pixelcontroller32_distribution-F_Cu.gtl'.
+Plotted to 'C:\Users\jason\OneDrive\Development\PixelController32\kicad\pixelcontroller32_distribution3.5\pixelcontroller32_distribution-B_Cu.gbl'.
+Plotted to 'C:\Users\jason\OneDrive\Development\PixelController32\kicad\pixelcontroller32_distribution3.5\pixelcontroller32_distribution-F_Silkscreen.gto'.
+Plotted to 'C:\Users\jason\OneDrive\Development\PixelController32\kicad\pixelcontroller32_distribution3.5\pixelcontroller32_distribution-B_Silkscreen.gbo'.
+Plotted to 'C:\Users\jason\OneDrive\Development\PixelController32\kicad\pixelcontroller32_distribution3.5\pixelcontroller32_distribution-F_Mask.gts'.
+Plotted to 'C:\Users\jason\OneDrive\Development\PixelController32\kicad\pixelcontroller32_distribution3.5\pixelcontroller32_distribution-B_Mask.gbs'.
+Plotted to 'C:\Users\jason\OneDrive\Development\PixelController32\kicad\pixelcontroller32_distribution3.5\pixelcontroller32_distribution-Edge_Cuts.gm1'.
+Plotted to 'C:\Users\jason\OneDrive\Development\PixelController32\kicad\pixelcontroller32_distribution3.5\gerbers\pixelcontroller32_distribution-F_Cu.gtl'.
+Plotted to 'C:\Users\jason\OneDrive\Development\PixelController32\kicad\pixelcontroller32_distribution3.5\gerbers\pixelcontroller32_distribution-B_Cu.gbl'.
+Plotted to 'C:\Users\jason\OneDrive\Development\PixelController32\kicad\pixelcontroller32_distribution3.5\gerbers\pixelcontroller32_distribution-F_Silkscreen.gto'.
+Plotted to 'C:\Users\jason\OneDrive\Development\PixelController32\kicad\pixelcontroller32_distribution3.5\gerbers\pixelcontroller32_distribution-B_Silkscreen.gbo'.
+Plotted to 'C:\Users\jason\OneDrive\Development\PixelController32\kicad\pixelcontroller32_distribution3.5\gerbers\pixelcontroller32_distribution-F_Mask.gts'.
+Plotted to 'C:\Users\jason\OneDrive\Development\PixelController32\kicad\pixelcontroller32_distribution3.5\gerbers\pixelcontroller32_distribution-B_Mask.gbs'.
+Plotted to 'C:\Users\jason\OneDrive\Development\PixelController32\kicad\pixelcontroller32_distribution3.5\gerbers\pixelcontroller32_distribution-Edge_Cuts.gm1'.
+Info: Done.
+Info: Done.
