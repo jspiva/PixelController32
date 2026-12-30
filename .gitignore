@@ -14,8 +14,10 @@ main/secrets.h
 .DS_Store
 
 # Http Node Modules
-components/http/gzip
+components/http/www
 components/http/node_modules
+web/node_modules
+web/www
 
 # Prerequisites
 *.d

@@ -79,7 +79,7 @@ The mux control GPIO list includes eight pins, but `MAX_MUX_COUNT` is currently 
 
 ## Web configuration
 
-The HTTP component serves a browser UI from the `www` SPIFFS partition. The UI source is in `components/http/src/js`, and webpack builds `components/http/www/js/pixelcontroller.min.js`.
+The HTTP component serves a browser UI from the `www` SPIFFS partition. UI source is in `web/src`, third-party/generated library assets are in `web/lib`, and webpack builds the deployed files into the ignored `web/www` folder.
 
 The web UI includes panels for:
 
@@ -114,6 +114,19 @@ The current `app_main()` startup calls `ethernet_start()` and has `wifi_start()`
 |   |-- output/                     Output definitions and NVS configuration
 |   |-- refresh/                    RMT refresh task and mux switching
 |   `-- wifi/                       WiFi component, currently not started by app_main
+|-- web/
+|   |-- package.json                Web UI npm build configuration
+|   |-- package-lock.json           Locked web UI npm dependencies
+|   |-- webpack.config.js           Webpack build configuration
+|   |-- www/                        Generated deployed web output (ignored)
+|   |-- src/
+|   |   |-- index.html              Web UI HTML source
+|   |   |-- favicon.ico             Web UI favicon source
+|   |   `-- js/                     Web UI source JavaScript
+|   `-- lib/
+|       |-- css/                    Web UI CSS libraries
+|       |-- js/                     Web UI JS libraries and generated bundle
+|       `-- img/                    Web UI image assets
 |-- kicad/                          Controller hardware designs
 |-- notes/                          Protocol and implementation notes
 |-- partitions.csv                  NVS, application, and SPIFFS partition layout
@@ -143,7 +156,7 @@ From an ESP-IDF terminal at the project root:
 
 ```bash
 # Install web UI build dependencies once
-cd components/http
+cd web
 npm install
 cd ../..
 
@@ -157,7 +170,7 @@ idf.py build
 idf.py -p PORT flash monitor
 ```
 
-The HTTP component's CMake build runs `npm run build` for the web UI. It then gzip-compresses `components/http/www` and creates the SPIFFS `www` partition image. The `www` partition is configured as a 2 MB SPIFFS partition in `partitions.csv`.
+The HTTP component's CMake build runs `npm run build` for the web UI. It then gzip-compresses `web/www` into the ignored `components/http/www` folder and creates the SPIFFS `www` partition image. The `www` partition is configured as a 2 MB SPIFFS partition in `partitions.csv`.
 
 If `idf.py set-target esp32` changes the existing `sdkconfig`, review the target settings before flashing. The checked-in configuration is set up for ESP32 with a 4 MB flash, W5500 Ethernet, 240 MHz CPU, and a custom partition table.
 
@@ -183,5 +196,5 @@ The Kicad files under `kicad/` contain the controller hardware designs used with
 
 - The firmware is intentionally hardware-specific. Changing the ESP32 board, W5500 wiring, mux board, or output pin assignments requires matching changes in the component headers and hardware.
 - `main/main.c` currently starts Ethernet only. Enable `wifi_start()` and add the required WiFi/network behavior if the project should use WiFi at startup.
-- The web UI source and generated `www` assets are both present. Edit source JavaScript under `components/http/src/js`, then run the npm/webpack build so `components/http/www/js/pixelcontroller.min.js` is regenerated.
+- The web UI source and generated `www` assets are both present. Edit `web/src/index.html`, `web/src/favicon.ico`, and source JavaScript under `web/src/js`. Static libraries and images belong in `web/lib/css`, `web/lib/js`, and `web/lib/img`. Run the npm/webpack build to regenerate `web/www/js/pixelcontroller.min.js` and build the deployed files into ignored `web/www`.
 - The output struct has a name field, but `components/output/output.c` currently has name NVS read/write code commented out. Names therefore use the generated default `"Output N"` at runtime.
