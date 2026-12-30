@@ -1,35 +1,187 @@
-| Supported Targets | ESP32 | ESP32-C2 | ESP32-C3 | ESP32-S2 | ESP32-S3 |
-| ----------------- | ----- | -------- | -------- | -------- | -------- |
+# PixelController32
 
-# _Sample project_
+PixelController32 is an ESP-IDF firmware project for an ESP32-based pixel controller. It receives lighting data over Ethernet, maps that data into a shared RGB buffer, and drives multiplexed WS2812-style LED outputs.
 
-(See the README.md file in the upper level 'examples' directory for more information about examples.)
+The firmware is designed for a controller board with:
 
-This is the simplest buildable example. The example is used by command `idf.py create-project`
-that copies the project to user specified path and set it's name. For more information follow the [docs page](https://docs.espressif.com/projects/esp-idf/en/latest/api-guides/build-system.html#start-a-new-project)
+- An ESP32
+- A W5500 SPI Ethernet adapter
+- Up to six multiplexed output banks
+- Four output channels per bank
+- WS2812-style RGB LED strips or panels driven by ESP32 RMT
 
+The software supports up to 24 output channels (`6 x 4`) and a 15,000-byte shared buffer (`5,000 RGB pixels`). The project header currently limits software multiplexers to six even though the hardware comments mention an eight-multiplexer board.
 
+## How it works
 
-## How to use example
-We encourage the users to use the example as a template for the new projects.
-A recommended way is to follow the instructions on a [docs page](https://docs.espressif.com/projects/esp-idf/en/latest/api-guides/build-system.html#start-a-new-project).
+The firmware starts the following major subsystems:
 
-## Example folder contents
+1. **HTTP server and web UI** — serves the configuration interface from a SPIFFS partition and exposes JSON settings APIs.
+2. **Input configuration** — loads E1.31 and DDP input mappings from NVS.
+3. **Output configuration** — loads mux/channel counts, offsets, lengths, and enabled states from NVS.
+4. **Shared pixel buffer** — stores RGB bytes and maps input ranges and output ranges into the same data.
+5. **Refresh task** — scans enabled outputs and sends changed pixel data to the configured RMT channels.
+6. **Ethernet** — initializes the W5500 adapter and network interface.
+7. **E1.31 listener** — receives UDP packets on port 5568.
+8. **DDP listener** — receives UDP packets on port 4048.
 
-The project **sample_project** contains one source file in C language [main.c](main/main.c). The file is located in folder [main](main).
+The data flow is:
 
-ESP-IDF projects are built using CMake. The project build configuration is contained in `CMakeLists.txt`
-files that provide set of directives and instructions describing the project's source files and targets
-(executable, library, or both). 
-
-Below is short explanation of remaining files in the project folder.
-
+```text
+E1.31 / DDP UDP packet
+        |
+        v
+Listener task
+        |
+        v
+Input mapping and shared RGB buffer
+        |
+        v
+Output mapping
+        |
+        v
+Refresh task / RMT encoder
+        |
+        v
+Mux/channel LED output
 ```
-├── CMakeLists.txt
-├── main
-│   ├── CMakeLists.txt
-│   └── main.c
-└── README.md                  This is the file you are currently reading
+
+The listener tasks run on ESP32 core 1. The refresh task is pinned to core 0. This keeps network packet handling separate from the continuous output refresh loop.
+
+## Supported input protocols
+
+### E1.31
+
+The E1.31 listener binds UDP port 5568 and validates incoming ACN/E1.31 packets. Input entries can select a universe/listener ID, byte length, and offset into the shared buffer.
+
+### DDP
+
+The DDP listener binds UDP port 4048. It accepts DDP display packets containing RGB data and writes the packet data to the configured input range. The current implementation validates DDP version/type fields and supports 8-bit RGB data.
+
+## Output model
+
+Each output is identified by a mux and channel:
+
+- Mux values map to output banks 1 through 6.
+- Channel values map to channels 0 through 3.
+- Each output has an enabled state, byte offset, and byte length.
+- An output can overlap an input range; the buffer maps outputs to inputs so refreshes are triggered when input data changes.
+
+The refresh component uses:
+
+- RMT channels on GPIO 16, 17, 18, and 19
+- Mux control GPIOs 21, 22, 23, 25, 26, 27, 32, and 33
+- A 10 MHz RMT resolution
+- WS2812-compatible bit timing
+- A 50 microsecond latch time
+
+The mux control GPIO list includes eight pins, but `MAX_MUX_COUNT` is currently six.
+
+## Web configuration
+
+The HTTP component serves a browser UI from the `www` SPIFFS partition. The UI source is in `components/http/src/js`, and webpack builds `components/http/www/js/pixelcontroller.min.js`.
+
+The web UI includes panels for:
+
+- Device status and SDK/free-heap information
+- WiFi and Ethernet setup
+- Input count and listener mappings
+- Output mux/channel count and output ranges
+- Buffer settings
+- Test/status controls
+
+The HTTP API also exposes JSON settings endpoints under `/api/setting/*`, plus device and restart endpoints. See `http.rest` for REST Client examples.
+
+The current `app_main()` startup calls `ethernet_start()` and has `wifi_start()` commented out. The WiFi component and WiFi settings UI/API still exist, but WiFi is not enabled by the current startup sequence.
+
+## Project layout
+
+```text
+.
+|-- CMakeLists.txt                  ESP-IDF project definition
+|-- main/
+|   |-- main.c                      Firmware startup and task creation
+|   |-- CMakeLists.txt              Main component registration
+|   `-- Kconfig.projbuild           Project configuration options
+|-- components/
+|   |-- buffer/                     Shared RGB buffer and input/output mapping
+|   |-- ddpListener/                UDP DDP listener
+|   |-- e1.31Listener/              UDP E1.31 listener
+|   |-- encoder/                    RMT byte encoder
+|   |-- ethernet/                   W5500 SPI Ethernet initialization
+|   |-- http/                       HTTP server, settings APIs, and web UI
+|   |-- input/                      Input definitions and NVS configuration
+|   |-- output/                     Output definitions and NVS configuration
+|   |-- refresh/                    RMT refresh task and mux switching
+|   `-- wifi/                       WiFi component, currently not started by app_main
+|-- kicad/                          Controller hardware designs
+|-- notes/                          Protocol and implementation notes
+|-- partitions.csv                  NVS, application, and SPIFFS partition layout
+|-- sdkconfig.defaults              Project defaults for ESP32/W5500/build options
+|-- http.rest                       REST Client API examples
+`-- dependencies.lock               Locked managed component dependencies
 ```
-Additionally, the sample project contains Makefile and component.mk files, used for the legacy Make based build system. 
-They are not used or needed when building with CMake and idf.py.
+
+## Build requirements
+
+- ESP-IDF 6.0 or newer (`idf_component.yml` requires `idf >=6.0`)
+- ESP32 target
+- Node.js/npm for the web UI build
+- A working ESP-IDF toolchain and environment
+- `gzip` available to the build environment for SPIFFS web assets
+
+The project uses managed components:
+
+- `espressif/cjson`
+- `espressif/w5500`
+
+ESP-IDF Component Manager resolves those dependencies from `main/idf_component.yml`.
+
+## Build and flash
+
+From an ESP-IDF terminal at the project root:
+
+```bash
+# Install web UI build dependencies once
+cd components/http
+npm install
+cd ../..
+
+# Set the target if this workspace has not already been configured
+idf.py set-target esp32
+
+# Build firmware and web assets
+idf.py build
+
+# Flash and monitor; replace PORT with the ESP32 serial port
+idf.py -p PORT flash monitor
+```
+
+The HTTP component's CMake build runs `npm run build` for the web UI. It then gzip-compresses `components/http/www` and creates the SPIFFS `www` partition image. The `www` partition is configured as a 2 MB SPIFFS partition in `partitions.csv`.
+
+If `idf.py set-target esp32` changes the existing `sdkconfig`, review the target settings before flashing. The checked-in configuration is set up for ESP32 with a 4 MB flash, W5500 Ethernet, 240 MHz CPU, and a custom partition table.
+
+## Configuration
+
+Runtime settings are stored in NVS namespaces. The web UI/API can configure:
+
+- WiFi credentials
+- Ethernet DHCP/static address settings
+- Buffer length
+- Input count and E1.31/DDP mappings
+- Output mux/channel count
+- Output enable/offset/length values
+
+Project-level defaults are in `sdkconfig.defaults` and `main/Kconfig.projbuild`. Hardware pin assignments are currently defined in:
+
+- `components/ethernet/include/ethernet.h`
+- `components/refresh/include/refresh.h`
+
+The Kicad files under `kicad/` contain the controller hardware designs used with this firmware.
+
+## Notes
+
+- The firmware is intentionally hardware-specific. Changing the ESP32 board, W5500 wiring, mux board, or output pin assignments requires matching changes in the component headers and hardware.
+- `main/main.c` currently starts Ethernet only. Enable `wifi_start()` and add the required WiFi/network behavior if the project should use WiFi at startup.
+- The web UI source and generated `www` assets are both present. Edit source JavaScript under `components/http/src/js`, then run the npm/webpack build so `components/http/www/js/pixelcontroller.min.js` is regenerated.
+- The output struct has a name field, but `components/output/output.c` currently has name NVS read/write code commented out. Names therefore use the generated default `"Output N"` at runtime.
