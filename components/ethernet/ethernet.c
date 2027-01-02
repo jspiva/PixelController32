@@ -103,28 +103,14 @@ void ethernet_start()
         .queue_size = 64
     };
 
-    // Soft reset the W5500 (this should clear it's memory in case it's buffers have been filled while the ESP reboots.)
-    // This would be better if the RST pin of the W5500 was connected to the ESP (next version...)
-    ESP_LOGI(TAG, "Resetting W5500...");
-
-    spi_transaction_t transaction = {
-        .flags = SPI_TRANS_USE_TXDATA,
-        .cmd = 0x0000,
-        .length = 16,
-        .tx_data =  {0x00, 0x80}  // Address 0x0000, Data 0x80 (Soft Reset)
-    };
-
-    spi_device_handle_t handle;
-    spi_bus_add_device(ETH_SPI_HOST, &spiConfig, &handle);
-    spi_device_transmit(handle, &transaction);
-    spi_bus_remove_device(handle);
-    vTaskDelay(100 / portTICK_PERIOD_MS);  
-
+    // TODO: When the hardware is updated, connect the W5500 RST pin to the ESP32
+    // and add a hardware reset before initializing the W5500.
+    
     // Initialize W5500
 	ESP_LOGI(TAG, "Initializing W5500 configuration...");
     eth_w5500_config_t w5500Config = ETH_W5500_DEFAULT_CONFIG(ETH_SPI_HOST, &spiConfig);
     w5500Config.int_gpio_num = ETH_SPI_INT0_GPIO;
-    macConfig.sw_reset_timeout_ms = 10;
+    macConfig.sw_reset_timeout_ms = 100;
     esp_eth_mac_t *mac = esp_eth_mac_new_w5500(&w5500Config, &macConfig);
     esp_eth_phy_t *phy = esp_eth_phy_new_w5500(&phyConfig);
 
